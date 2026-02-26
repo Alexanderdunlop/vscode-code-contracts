@@ -1,0 +1,67 @@
+{
+  "name": "vscode-code-contracts",
+  "displayName": "Code Contracts",
+  "description": "Treat structured annotations in comments as enforceable contracts — visual highlighting, diagnostics, and generators for tests and LLM context.",
+  "version": "0.1.0",
+  "publisher": "alexdunlop",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alexanderdunlop/vscode-code-contracts"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Code Contracts",
+      "properties": {
+        "codeContracts.strictMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable strict mode: escalate warnings to errors for missing annotations and broken @sync-with references."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "biome check src/",
+    "lint:fix": "biome check --write src/",
+    "format": "biome format --write src/",
+    "test": "pnpm run test:unit",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage",
+    "test:integration": "node ./out/test/integration/runTests.js",
+    "package": "vsce package",
+    "precompile": "pnpm run lint"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@biomejs/biome",
+      "esbuild"
+    ]
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vitest/coverage-v8": "^3.0.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^3.0.0"
+  }
+}
