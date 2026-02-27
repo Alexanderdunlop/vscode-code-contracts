@@ -61,6 +61,6 @@
     "lineWidth": 100
   },
   "files": {
-    "ignore": ["out/", "node_modules/", "coverage/", "*.vsix"]
+    "ignore": ["out/", "node_modules/", "coverage/", "*.vsix", "src/test/fixtures/"]
   }
 }
